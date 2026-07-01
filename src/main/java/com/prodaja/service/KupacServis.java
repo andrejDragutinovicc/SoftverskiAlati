@@ -60,7 +60,7 @@ public class KupacServis {
      *
      * Ako kupac sa prosledjenim id-em ne postoji, metoda ne radi nista.
      *
-     * @param id id kupca koji se brise.
+     * @param id, id kupca koji se brise.
      */
     public void delete(Long id) {
         repository.deleteById(id);
