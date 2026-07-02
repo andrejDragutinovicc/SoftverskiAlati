@@ -56,14 +56,17 @@ public class Grad implements MyEntity {
     }
 /**
  * Kreira objekat klase Grad koji ima unet id i naziv
- * 
- * 
- * @param id , id autora koji se pamti u bazi
- * @param naziv , naziv grada ne sme biti null i ne sme biti duzi od 100 karaktera 
+ *
+ *
+ * @param id , id grada koji se pamti u bazi
+ * @param naziv , naziv grada ne sme biti null, prazan i ne sme biti duzi od 100 karaktera
+ *
+ * @throws java.lang.NullPointerException ako je uneti naziv null.
+ * @throws java.lang.IllegalArgumentException ako je uneti naziv prazan ili duzi od 100 karaktera.
  * */
     public Grad(Long id, String naziv) {
-        this.id = id;
-        this.naziv = naziv;
+        setId(id);
+        setNaziv(naziv);
     }
 
     /**
@@ -73,7 +76,7 @@ public class Grad implements MyEntity {
      * @param id, id grada
      */
     public Grad(Long id) {
-        this.id = id;
+        setId(id);
     }
 /**
  * Vraca id grada
@@ -100,10 +103,22 @@ public class Grad implements MyEntity {
     }
 /**
  * Postavlja Naziv grada na unetu vrednost
- * 
- * @param naziv, novi naziv grada kao String
+ *
+ * @param naziv, novi naziv grada kao String, ne sme biti null, prazan niti duzi od 100 karaktera
+ *
+ * @throws java.lang.NullPointerException ako je uneti naziv null.
+ * @throws java.lang.IllegalArgumentException ako je uneti naziv prazan ili duzi od 100 karaktera.
  */
     public void setNaziv(String naziv) {
+        if (naziv == null) {
+            throw new NullPointerException("Naziv grada ne sme biti null");
+        }
+        if (naziv.isBlank()) {
+            throw new IllegalArgumentException("Naziv grada ne sme biti prazan");
+        }
+        if (naziv.length() > 100) {
+            throw new IllegalArgumentException("Naziv grada ne sme biti duzi od 100 karaktera");
+        }
         this.naziv = naziv;
     }
 /**
