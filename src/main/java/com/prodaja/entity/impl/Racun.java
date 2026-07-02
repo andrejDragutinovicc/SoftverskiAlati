@@ -40,13 +40,15 @@ public class Racun implements MyEntity {
     /**
      * Datum izdavanja racuna kao LocalDate
      *
-     * Ne sme da bude null
+     * Ne sme da bude null i ne moze biti u buducnosti
      */
     @Column(nullable = false)
     private LocalDate datum;
 
     /**
      * Ukupan iznos racuna kao Double
+     *
+     * Ako je unet, ne sme biti negativan
      */
     private Double ukupanIznos;
 
@@ -83,28 +85,32 @@ public class Racun implements MyEntity {
     /**
      * Kreira objekat klase Racun koji ima unete sve atribute
      *
-     * @param id , id racuna koji se pamti u bazi
-     * @param datum , datum izdavanja racuna ne sme biti null
-     * @param ukupanIznos , ukupan iznos racuna kao Double
-     * @param prodavac , prodavac koji je izdao racun
-     * @param kupac , kupac kome je racun dodeljen
+     * @param id id racuna koji se pamti u bazi
+     * @param datum datum izdavanja racuna, ne sme biti null niti u buducnosti
+     * @param ukupanIznos ukupan iznos racuna, ako je unet ne sme biti negativan
+     * @param prodavac prodavac koji je izdao racun, ne sme biti null
+     * @param kupac kupac kome je racun dodeljen, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti datum, prodavac ili kupac null.
+     * @throws java.lang.IllegalArgumentException ako je datum u buducnosti ili ako je ukupan
+     * iznos negativan.
      */
     public Racun(Long id, LocalDate datum, Double ukupanIznos, Prodavac prodavac, Kupac kupac) {
-        this.id = id;
-        this.datum = datum;
-        this.ukupanIznos = ukupanIznos;
-        this.prodavac = prodavac;
-        this.kupac = kupac;
+        setId(id);
+        setDatum(datum);
+        setUkupanIznos(ukupanIznos);
+        setProdavac(prodavac);
+        setKupac(kupac);
     }
 
     /**
      * Pravi objekat klase Racun, id postavlja na zadatu vrednost
      * a ostale vrednosti na null
      *
-     * @param id , id racuna
+     * @param id id racuna
      */
     public Racun(Long id) {
-        this.id = id;
+        setId(id);
     }
 
     /**
@@ -119,7 +125,7 @@ public class Racun implements MyEntity {
     /**
      * Postavlja id racuna na unetu vrednost
      *
-     * @param id racuna kao Long
+     * @param id id racuna kao Long
      */
     public void setId(Long id) {
         this.id = id;
@@ -137,9 +143,18 @@ public class Racun implements MyEntity {
     /**
      * Postavlja datum izdavanja racuna na unetu vrednost
      *
-     * @param datum , novi datum izdavanja racuna kao LocalDate
+     * @param datum novi datum izdavanja, ne sme biti null niti u buducnosti
+     *
+     * @throws java.lang.NullPointerException ako je uneti datum null.
+     * @throws java.lang.IllegalArgumentException ako je uneti datum u buducnosti.
      */
     public void setDatum(LocalDate datum) {
+        if (datum == null) {
+            throw new NullPointerException("Datum racuna ne sme biti null");
+        }
+        if (datum.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Datum racuna ne moze biti u buducnosti");
+        }
         this.datum = datum;
     }
 
@@ -155,9 +170,16 @@ public class Racun implements MyEntity {
     /**
      * Postavlja ukupan iznos racuna na unetu vrednost
      *
-     * @param ukupanIznos , novi ukupan iznos racuna kao Double
+     * Ukupan iznos nije obavezan pa sme biti null, ali ako je unet ne sme biti negativan.
+     *
+     * @param ukupanIznos novi ukupan iznos racuna kao Double
+     *
+     * @throws java.lang.IllegalArgumentException ako je uneti ukupan iznos negativan.
      */
     public void setUkupanIznos(Double ukupanIznos) {
+        if (ukupanIznos != null && ukupanIznos < 0) {
+            throw new IllegalArgumentException("Ukupan iznos ne sme biti negativan");
+        }
         this.ukupanIznos = ukupanIznos;
     }
 
@@ -173,9 +195,14 @@ public class Racun implements MyEntity {
     /**
      * Postavlja prodavca koji je izdao racun
      *
-     * @param prodavac , objekat klase Prodavac koji je izdao racun
+     * @param prodavac objekat klase Prodavac koji je izdao racun, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti prodavac null.
      */
     public void setProdavac(Prodavac prodavac) {
+        if (prodavac == null) {
+            throw new NullPointerException("Prodavac ne sme biti null");
+        }
         this.prodavac = prodavac;
     }
 
@@ -191,9 +218,14 @@ public class Racun implements MyEntity {
     /**
      * Postavlja kupca kome je racun dodeljen
      *
-     * @param kupac , objekat klase Kupac kome je racun dodeljen
+     * @param kupac objekat klase Kupac kome je racun dodeljen, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti kupac null.
      */
     public void setKupac(Kupac kupac) {
+        if (kupac == null) {
+            throw new NullPointerException("Kupac ne sme biti null");
+        }
         this.kupac = kupac;
     }
 
@@ -209,7 +241,7 @@ public class Racun implements MyEntity {
     /**
      * Postavlja listu stavki racuna
      *
-     * @param stavke , Lista objekata klase StavkaRacuna koje pripadaju racunu
+     * @param stavke Lista objekata klase StavkaRacuna koje pripadaju racunu
      */
     public void setStavke(List<StavkaRacuna> stavke) {
         this.stavke = stavke;

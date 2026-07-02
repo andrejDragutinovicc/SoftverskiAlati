@@ -34,23 +34,29 @@ public class StavkaRacuna implements MyEntity {
 
     /**
      * Redni broj stavke na racunu kao Integer
+     *
+     * Ne sme da bude null i mora biti pozitivan
      */
     private Integer rb;
 
     /**
      * Kolicina prodatog pica kao Integer
+     *
+     * Ne sme da bude null i mora biti pozitivan broj
      */
     private Integer kolicina;
 
     /**
      * Prodajna cena po jedinici kao Double
+     *
+     * Ne sme da bude null i mora biti pozitivna
      */
     private Double prodajnaCena;
 
     /**
      * Prodajna vrednost stavke kao Double
      *
-     * Racuna se kao kolicina puta prodajna cena
+     * Ako je uneta, ne sme biti negativna, racuna se kao kolicina puta prodajna cena
      */
     private Double prodajnaVrednost;
 
@@ -80,23 +86,28 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Kreira objekat klase StavkaRacuna koji ima unete sve atribute
      *
-     * @param id , id stavke koji se pamti u bazi
-     * @param rb , redni broj stavke na racunu kao Integer
-     * @param kolicina , kolicina prodatog pica kao Integer
-     * @param prodajnaCena , prodajna cena po jedinici kao Double
-     * @param prodajnaVrednost , prodajna vrednost stavke kao Double
-     * @param racun , racun kome stavka pripada
-     * @param pice , pice na koje se stavka odnosi
+     * @param id id stavke koji se pamti u bazi
+     * @param rb redni broj stavke, ne sme biti null i mora biti pozitivan
+     * @param kolicina kolicina prodatog pica, ne sme biti null i mora biti pozitivan broj
+     * @param prodajnaCena prodajna cena po jedinici, ne sme biti null i mora biti pozitivna
+     * @param prodajnaVrednost prodajna vrednost stavke, ako je uneta ne sme biti negativna
+     * @param racun racun kome stavka pripada, ne sme biti null
+     * @param pice pice na koje se stavka odnosi, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti redni broj, kolicina, prodajna cena,
+     * racun ili pice null.
+     * @throws java.lang.IllegalArgumentException ako redni broj, kolicina ili prodajna cena nisu
+     * pozitivni, ili ako je prodajna vrednost negativna.
      */
     public StavkaRacuna(Long id, Integer rb, Integer kolicina, Double prodajnaCena,
                         Double prodajnaVrednost, Racun racun, Pice pice) {
-        this.id = id;
-        this.rb = rb;
-        this.kolicina = kolicina;
-        this.prodajnaCena = prodajnaCena;
-        this.prodajnaVrednost = prodajnaVrednost;
-        this.racun = racun;
-        this.pice = pice;
+        setId(id);
+        setRb(rb);
+        setKolicina(kolicina);
+        setProdajnaCena(prodajnaCena);
+        setProdajnaVrednost(prodajnaVrednost);
+        setRacun(racun);
+        setPice(pice);
     }
 
     /**
@@ -111,7 +122,7 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja id stavke na unetu vrednost
      *
-     * @param id stavke kao Long
+     * @param id id stavke kao Long
      */
     public void setId(Long id) {
         this.id = id;
@@ -129,9 +140,18 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja redni broj stavke na unetu vrednost
      *
-     * @param rb , novi redni broj stavke kao Integer
+     * @param rb novi redni broj stavke, ne sme biti null i mora biti pozitivan
+     *
+     * @throws java.lang.NullPointerException ako je uneti redni broj null.
+     * @throws java.lang.IllegalArgumentException ako uneti redni broj nije pozitivan.
      */
     public void setRb(Integer rb) {
+        if (rb == null) {
+            throw new NullPointerException("Redni broj ne sme biti null");
+        }
+        if (rb <= 0) {
+            throw new IllegalArgumentException("Redni broj mora biti pozitivan");
+        }
         this.rb = rb;
     }
 
@@ -147,9 +167,18 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja kolicinu prodatog pica na unetu vrednost
      *
-     * @param kolicina , nova kolicina prodatog pica kao Integer
+     * @param kolicina nova kolicina prodatog pica, ne sme biti null i mora biti pozitivan broj
+     *
+     * @throws java.lang.NullPointerException ako je uneta kolicina null.
+     * @throws java.lang.IllegalArgumentException ako uneta kolicina nije pozitivan broj.
      */
     public void setKolicina(Integer kolicina) {
+        if (kolicina == null) {
+            throw new NullPointerException("Kolicina ne sme biti null");
+        }
+        if (kolicina <= 0) {
+            throw new IllegalArgumentException("Kolicina mora biti pozitivan broj");
+        }
         this.kolicina = kolicina;
     }
 
@@ -165,9 +194,18 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja prodajnu cenu po jedinici na unetu vrednost
      *
-     * @param prodajnaCena , nova prodajna cena po jedinici kao Double
+     * @param prodajnaCena nova prodajna cena po jedinici, ne sme biti null i mora biti pozitivna
+     *
+     * @throws java.lang.NullPointerException ako je uneta prodajna cena null.
+     * @throws java.lang.IllegalArgumentException ako uneta prodajna cena nije pozitivna.
      */
     public void setProdajnaCena(Double prodajnaCena) {
+        if (prodajnaCena == null) {
+            throw new NullPointerException("Prodajna cena ne sme biti null");
+        }
+        if (prodajnaCena <= 0) {
+            throw new IllegalArgumentException("Prodajna cena mora biti pozitivna");
+        }
         this.prodajnaCena = prodajnaCena;
     }
 
@@ -183,9 +221,16 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja prodajnu vrednost stavke na unetu vrednost
      *
-     * @param prodajnaVrednost , nova prodajna vrednost stavke kao Double
+     * Prodajna vrednost nije obavezna pa sme biti null, ali ako je uneta ne sme biti negativna.
+     *
+     * @param prodajnaVrednost nova prodajna vrednost stavke kao Double
+     *
+     * @throws java.lang.IllegalArgumentException ako je uneta prodajna vrednost negativna.
      */
     public void setProdajnaVrednost(Double prodajnaVrednost) {
+        if (prodajnaVrednost != null && prodajnaVrednost < 0) {
+            throw new IllegalArgumentException("Prodajna vrednost ne sme biti negativna");
+        }
         this.prodajnaVrednost = prodajnaVrednost;
     }
 
@@ -201,9 +246,14 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja racun kome stavka pripada
      *
-     * @param racun , objekat klase Racun kome stavka pripada
+     * @param racun objekat klase Racun kome stavka pripada, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti racun null.
      */
     public void setRacun(Racun racun) {
+        if (racun == null) {
+            throw new NullPointerException("Racun ne sme biti null");
+        }
         this.racun = racun;
     }
 
@@ -219,9 +269,14 @@ public class StavkaRacuna implements MyEntity {
     /**
      * Postavlja pice na koje se stavka odnosi
      *
-     * @param pice , objekat klase Pice na koje se stavka odnosi
+     * @param pice objekat klase Pice na koje se stavka odnosi, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneto pice null.
      */
     public void setPice(Pice pice) {
+        if (pice == null) {
+            throw new NullPointerException("Pice ne sme biti null");
+        }
         this.pice = pice;
     }
 }

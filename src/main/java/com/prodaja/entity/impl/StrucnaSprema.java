@@ -33,7 +33,7 @@ public class StrucnaSprema implements MyEntity {
     /**
      * Naziv strucne spreme kao String
      *
-     * Ne sme da bude null i duzi od 100 karaktera
+     * Ne sme da bude null, prazan i duzi od 100 karaktera
      */
     @Column(nullable = false, length = 100)
     private String naziv;
@@ -53,24 +53,27 @@ public class StrucnaSprema implements MyEntity {
     /**
      * Kreira objekat klase StrucnaSprema koji ima unete sve atribute
      *
-     * @param id , id strucne spreme koji se pamti u bazi
-     * @param naziv , naziv strucne spreme ne sme biti null i ne sme biti duzi od 100 karaktera
-     * @param sertifikat , naziv sertifikata kao String
+     * @param id id strucne spreme koji se pamti u bazi
+     * @param naziv naziv strucne spreme, ne sme biti null, prazan niti duzi od 100 karaktera
+     * @param sertifikat naziv sertifikata kao String
+     *
+     * @throws java.lang.NullPointerException ako je uneti naziv null.
+     * @throws java.lang.IllegalArgumentException ako je uneti naziv prazan ili duzi od 100 karaktera.
      */
     public StrucnaSprema(Long id, String naziv, String sertifikat) {
-        this.id = id;
-        this.naziv = naziv;
-        this.sertifikat = sertifikat;
+        setId(id);
+        setNaziv(naziv);
+        setSertifikat(sertifikat);
     }
 
     /**
      * Pravi objekat klase StrucnaSprema, id postavlja na zadatu vrednost
      * a ostale vrednosti na null
      *
-     * @param id , id strucne spreme
+     * @param id id strucne spreme
      */
     public StrucnaSprema(Long id) {
-        this.id = id;
+        setId(id);
     }
 
     /**
@@ -85,7 +88,7 @@ public class StrucnaSprema implements MyEntity {
     /**
      * Postavlja id strucne spreme na unetu vrednost
      *
-     * @param id strucne spreme kao Long
+     * @param id id strucne spreme kao Long
      */
     public void setId(Long id) {
         this.id = id;
@@ -103,9 +106,21 @@ public class StrucnaSprema implements MyEntity {
     /**
      * Postavlja naziv strucne spreme na unetu vrednost
      *
-     * @param naziv , novi naziv strucne spreme kao String
+     * @param naziv novi naziv strucne spreme, ne sme biti null, prazan niti duzi od 100 karaktera
+     *
+     * @throws java.lang.NullPointerException ako je uneti naziv null.
+     * @throws java.lang.IllegalArgumentException ako je uneti naziv prazan ili duzi od 100 karaktera.
      */
     public void setNaziv(String naziv) {
+        if (naziv == null) {
+            throw new NullPointerException("Naziv strucne spreme ne sme biti null");
+        }
+        if (naziv.isBlank()) {
+            throw new IllegalArgumentException("Naziv strucne spreme ne sme biti prazan");
+        }
+        if (naziv.length() > 100) {
+            throw new IllegalArgumentException("Naziv strucne spreme ne sme biti duzi od 100 karaktera");
+        }
         this.naziv = naziv;
     }
 
@@ -121,7 +136,7 @@ public class StrucnaSprema implements MyEntity {
     /**
      * Postavlja sertifikat strucne spreme na unetu vrednost
      *
-     * @param sertifikat , novi sertifikat strucne spreme kao String
+     * @param sertifikat novi sertifikat strucne spreme kao String
      */
     public void setSertifikat(String sertifikat) {
         this.sertifikat = sertifikat;

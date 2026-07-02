@@ -34,6 +34,8 @@ public class Pss implements MyEntity {
 
     /**
      * Datum sticanja strucne spreme kao LocalDate
+     *
+     * Ne sme da bude null i ne moze biti u buducnosti
      */
     private LocalDate datum;
 
@@ -63,16 +65,19 @@ public class Pss implements MyEntity {
     /**
      * Kreira objekat klase Pss koji ima unete sve atribute
      *
-     * @param id , id veze koji se pamti u bazi
-     * @param datum , datum sticanja strucne spreme kao LocalDate
-     * @param prodavac , prodavac koji poseduje strucnu spremu
-     * @param strucnaSprema , strucna sprema koju prodavac poseduje
+     * @param id id veze koji se pamti u bazi
+     * @param datum datum sticanja strucne spreme, ne sme biti null niti u buducnosti
+     * @param prodavac prodavac koji poseduje strucnu spremu, ne sme biti null
+     * @param strucnaSprema strucna sprema koju prodavac poseduje, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti datum, prodavac ili strucna sprema null.
+     * @throws java.lang.IllegalArgumentException ako je uneti datum u buducnosti.
      */
     public Pss(Long id, LocalDate datum, Prodavac prodavac, StrucnaSprema strucnaSprema) {
-        this.id = id;
-        this.datum = datum;
-        this.prodavac = prodavac;
-        this.strucnaSprema = strucnaSprema;
+        setId(id);
+        setDatum(datum);
+        setProdavac(prodavac);
+        setStrucnaSprema(strucnaSprema);
     }
 
     /**
@@ -87,7 +92,7 @@ public class Pss implements MyEntity {
     /**
      * Postavlja id veze na unetu vrednost
      *
-     * @param id veze kao Long
+     * @param id id veze kao Long
      */
     public void setId(Long id) {
         this.id = id;
@@ -105,9 +110,18 @@ public class Pss implements MyEntity {
     /**
      * Postavlja datum sticanja strucne spreme na unetu vrednost
      *
-     * @param datum , novi datum sticanja strucne spreme kao LocalDate
+     * @param datum novi datum sticanja, ne sme biti null niti u buducnosti
+     *
+     * @throws java.lang.NullPointerException ako je uneti datum null.
+     * @throws java.lang.IllegalArgumentException ako je uneti datum u buducnosti.
      */
     public void setDatum(LocalDate datum) {
+        if (datum == null) {
+            throw new NullPointerException("Datum sticanja ne sme biti null");
+        }
+        if (datum.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Datum sticanja ne moze biti u buducnosti");
+        }
         this.datum = datum;
     }
 
@@ -123,9 +137,14 @@ public class Pss implements MyEntity {
     /**
      * Postavlja prodavca koji poseduje strucnu spremu
      *
-     * @param prodavac , objekat klase Prodavac koji poseduje strucnu spremu
+     * @param prodavac objekat klase Prodavac koji poseduje strucnu spremu, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneti prodavac null.
      */
     public void setProdavac(Prodavac prodavac) {
+        if (prodavac == null) {
+            throw new NullPointerException("Prodavac ne sme biti null");
+        }
         this.prodavac = prodavac;
     }
 
@@ -141,9 +160,14 @@ public class Pss implements MyEntity {
     /**
      * Postavlja strucnu spremu koju prodavac poseduje
      *
-     * @param strucnaSprema , objekat klase StrucnaSprema koju prodavac poseduje
+     * @param strucnaSprema objekat klase StrucnaSprema koju prodavac poseduje, ne sme biti null
+     *
+     * @throws java.lang.NullPointerException ako je uneta strucna sprema null.
      */
     public void setStrucnaSprema(StrucnaSprema strucnaSprema) {
+        if (strucnaSprema == null) {
+            throw new NullPointerException("Strucna sprema ne sme biti null");
+        }
         this.strucnaSprema = strucnaSprema;
     }
 }
