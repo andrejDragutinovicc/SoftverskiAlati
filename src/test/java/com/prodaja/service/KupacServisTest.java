@@ -19,11 +19,7 @@ import com.prodaja.entity.impl.Kupac;
 import com.prodaja.mapper.impl.KupacMapper;
 import com.prodaja.repository.impl.KupacRepository;
 
-/**
- * KupacServis nema create/update (kupac se dodaje preko FizickoLice/PravnoLice servisa),
- * pa se testiraju samo findAll, findById i delete. Kupac je apstraktan pa se koristi
- * konkretna podklasa FizickoLice.
- */
+
 @ExtendWith(MockitoExtension.class)
 class KupacServisTest {
 
